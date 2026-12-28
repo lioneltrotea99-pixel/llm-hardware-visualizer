@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Mission Control | Memory architecture</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="identity">
+      <span class="logo"><i></i><i></i><i></i></span>
+      <div><h1>AI Mission Control</h1><div class="subtitle">Local inference · hardware visualisation</div></div>
+    </div>
+    <div class="top-actions">
+      <div class="mode-group" role="group" aria-label="View mode">
+        <button id="liveBtn" class="selected" aria-pressed="true">Live hardware</button>
+        <button id="demoBtn" aria-pressed="false">Model scenarios</button>
+      </div>
+      <span id="connection" class="status pending"><span></span>Connecting</span>
+    </div>
+  </header>
+  <main>
+    <section class="telemetry" aria-label="Current hardware metrics">
+      <article><div class="metric-label">GPU utilisation <span class="dot teal"></span></div><div class="metric-value" id="gpuUtil">—</div><div class="meter"><div id="gpuBar"></div></div><small id="gpuDetail">NVIDIA SMI</small></article>
+      <article><div class="metric-label">VRAM used <span class="dot green"></span></div><div class="metric-value" id="vram">—</div><div class="meter"><div id="vramBar"></div></div><small id="vramDetail">Device totals</small></article>
+      <article><div class="metric-label">System RAM <span class="dot blue"></span></div><div class="metric-value" id="ram">—</div><div class="meter"><div id="ramBar"></div></div><small id="ramDetail">Windows memory</small></article>
+      <article><div class="metric-label">GPU cooling <span class="dot amber"></span></div><div class="metric-value" id="fan">—</div><div class="meter"><div id="fanBar"></div></div><small id="fanDetail">Driver-reported fan %</small></article>
+      <article><div class="metric-label">CPU / AIO <span class="dot amber"></span></div><div class="metric-value" id="cpu">—</div><div class="meter"><div id="cpuBar"></div></div><small id="aioDetail">Radiator RPM unavailable</small></article>
+      <article><div class="metric-label">Storage capacity <span class="dot purple"></span></div><div class="metric-value" id="ssd">—</div><div class="meter"><div id="ssdBar"></div></div><small id="ssdDetail">Filesystem capacity</small></article>
+    </section>
+    <section class="workspace">
+      <div class="scene-panel">
+        <div class="panel-head">
+          <div><h2>Hardware topology</h2><p id="sceneSubtitle">Device activity and measured transfer rates</p></div>
+          <div class="panel-actions"><button id="fanModeBtn" aria-pressed="true" class="selected">Fans: load response</button><button id="viewBtn" aria-label="Change camera angle">Change angle</button><button id="pauseBtn" aria-pressed="false">Pause motion</button></div>
+        </div>
+        <div id="scenarios" class="scenario-row hidden" role="group" aria-label="Illustrative model scenarios">
+          <button data-demo="dense" class="selected" aria-pressed="true">Dense · fits in VRAM</button>
+          <button data-demo="moe" aria-pressed="false">MoE · split residency</button>
+          <button data-demo="tight" aria-pressed="false">Dense · tight context</button>
+        </div>
+        <div class="scene" id="sceneWrap">
+          <canvas id="scene" aria-label="Animated isometric three-dimensional hardware diagram showing graphics card, system memory, processor and SSD. Animated dots indicate observed transfer activity, not individually traced model data."></canvas>
+          <div class="scene-tag" id="sceneTag">OBSERVED HARDWARE</div>
+        </div>
+        <div class="memory-bank-summary" aria-label="Physical memory capacity blocks">
+          <div><span class="dot green"></span><b>VRAM bank</b><strong id="gpuBankValue">—</strong><small id="gpuBankDetail">Device occupancy · approximate blocks</small></div>
+          <div><span class="dot blue"></span><b>System RAM bank</b><strong id="ramBankValue">—</strong><small id="ramBankDetail">Host occupancy · approximate blocks</small></div>
+          <div><span class="dot purple"></span><b>Activity</b><strong id="activityState">—</strong><small id="activityDetail">Awaiting observed change</small></div>
+        </div>
+        <div class="flow-grid">
+          <div><span class="line-swatch teal"></span><span>PCIe receive</span><strong id="rx">—</strong><small>To GPU · device-wide</small></div>
+          <div><span class="line-swatch green"></span><span>PCIe transmit</span><strong id="tx">—</strong><small>From GPU · device-wide</small></div>
+          <div><span class="line-swatch purple"></span><span>Disk read</span><strong id="read">—</strong><small>All physical disks</small></div>
+          <div><span class="line-swatch amber"></span><span>Disk write</span><strong id="write">—</strong><small>All physical disks</small></div>
+        </div>
+        <div id="flowNote" class="note">Lines show measured device-level activity; the physical route and individual tensor movement are not traced.</div>
+        <div class="cooling-note" id="coolingNote">Fan motion is load-responsive illustration; sensor readings remain separate.</div>
+      </div>
+      <aside class="model-panel">
+        <div class="panel-head"><div><h2>Model residency</h2><p id="modelSource">Waiting for runtime or process evidence</p></div><span id="modelStatus" class="chip">UNKNOWN</span></div>
+        <div class="model-inner">
+          <div class="model-name" id="modelName">No identified model</div>
+          <div class="model-type" id="modelType">Architecture unavailable</div>
+          <div class="section-title">Allocation <span id="allocationEvidence">Evidence required</span></div>
+          <div id="allocGraphic" class="allocation"><div id="allocGPU"></div><div id="allocRAM"></div><div id="allocUnknown"></div></div>
+          <div class="allocation-data">
+            <div><span class="dot green"></span>GPU <b id="allocGPUValue">—</b></div>
+            <div><span class="dot blue"></span><span id="otherLabel">Non-VRAM</span> <b id="allocRAMValue">—</b></div>
+          </div>
+          <p id="allocationNote" class="note">Component-level weight and KV cache placement needs explicit runtime telemetry.</p>
+          <div id="bufferBreakdown" class="buffer-breakdown hidden"></div>
+          <div class="inference-stats"><div><small>Decode throughput</small><strong id="decodeRate">—</strong></div><div><small>Active requests</small><strong id="activeRequests">—</strong></div></div>
+          <div class="section-title">Context capacity</div>
+          <div class="context-row"><strong id="contextValue">—</strong><span id="contextKind">Allocated context unavailable</span></div>
+          <div class="context-track"><div id="contextFill"></div></div>
+          <div class="context-meta" id="contextMeta">Advertised capacity and actual token occupancy are distinct.</div>
+          <div class="section-title">Compute structure</div>
+          <div id="tensorGrid" class="tensor-grid" aria-label="Model structure visualisation"></div>
+          <div id="tensorLegend" class="tensor-legend hidden"><span><i class="dot green"></i>GPU weights</span><span><i class="dot blue"></i>RAM weights</span><span><i class="dot purple"></i>KV cache</span></div>
+          <div id="tensorNote" class="note">Exact tensor and expert placement is not exposed.</div>
+          <div class="section-title">GPU process activity <span>OS counters</span></div>
+          <div class="process-list" id="processes"><div class="empty">Waiting for Windows process counters.</div></div>
+        </div>
+      </aside>
+    </section>
+    <section class="bottom-panel">
+      <div class="panel-head"><div><h2>Runtime connections</h2><p>Read-only metadata; no inference requests</p></div><span id="sampleAge" class="muted">Waiting for samples</span></div>
+      <div class="services" id="services"></div>
+    </section>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.log
+*.csv
+*.jsonl
+*.gguf
+*.safetensors
+*.basalt
+_preview/
+telemetry/
+receipts/
