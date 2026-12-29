@@ -12,11 +12,7 @@ An animated, local-first Windows dashboard for visualising LLM inference hardwar
 
 ### Rendered dashboard views
 
-These are offline visualisations using the current dashboard hardware renderer, not screenshots of a running browser. The inference panel replays a recorded sample; the dense and MoE panels use illustrative data.
-
-**Recorded inference telemetry (selected sample)**
-
-![Dashboard replay showing GPU and system RAM utilisation during inference](dashboard-inference.png)
+The dense and MoE panels below are offline visualisations using the current dashboard hardware renderer and illustrative data, not screenshots of a running browser.
 
 **Illustrative model allocation — dense and mixture-of-experts**
 
