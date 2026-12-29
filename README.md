@@ -1,4 +1,4 @@
-# AI Mission Control
+# LLM Hardware Visualizer
 
 **v0.2.1 — early public preview**
 
@@ -6,7 +6,7 @@ An animated, local-first Windows dashboard for visualising LLM inference hardwar
 
 ## See it in action
 
-![AI Mission Control animated replay of recorded model loading and inference](demo.gif)
+![LLM Hardware Visualizer animated replay of recorded model loading and inference](demo.gif)
 
 **Recorded telemetry replay.** This time-compressed demonstration combines measured GPU/PCIe samples from a Qwen3.5-9B Q8_0 cached-model reload and selected observations from a separate inference run. The animation uses the dashboard's hardware renderer; it is not continuous screen footage. The observed PCIe receive peak was 16.42 GB/s, and the separate inference test reached 99% GPU utilisation at 67.6 tokens/s (run average). Device-wide measurements do not prove individual tensor transfers, exact weight/KV placement or a cold SSD read. Missing readings remain unavailable. Fan animation is utilisation-responsive; physical GPU fan percentage is a separate sensor reading.
 
@@ -26,7 +26,7 @@ The two model scenarios are explicitly illustrative. They are not measured place
 
 Requirements: Windows 10/11, Python 3.10+ on PATH, a modern browser, and (for live GPU measurements) NVIDIA drivers with `nvidia-smi` available. No additional Python packages are required.
 
-Download or clone this repository, then double-click **Launch-Mission-Control.cmd**, or from its directory run:
+Download or clone this repository, then double-click **Launch-LLM-Hardware-Visualizer.cmd**, or from its directory run:
 
 ```powershell
 python mission_control.py --open

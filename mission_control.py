@@ -1,4 +1,4 @@
-"""Local read-only AI Mission Control. Python standard library only."""
+"""Local read-only LLM Hardware Visualizer. Python standard library only."""
 from __future__ import annotations
 
 import argparse
@@ -796,7 +796,7 @@ def main():
         for target in (gpu_collector, host_collector, runtime_collector, direct_llama_collector, cooling_collector):
             threading.Thread(target=target, daemon=True).start()
     url = f"http://127.0.0.1:{args.port}/"
-    print("AI Mission Control:", url, "\nRead-only local observer. Ctrl+C to stop.")
+    print("LLM Hardware Visualizer:", url, "\nRead-only local observer. Ctrl+C to stop.")
     if args.open:
         webbrowser.open(url)
     try:
