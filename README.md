@@ -4,6 +4,28 @@
 
 An animated, local-first Windows dashboard for visualising LLM inference hardware. See GPU and system memory fill and release as models load, PCIe and disk traffic pulse along a conceptual hardware topology, and GPU and CPU cooling motion respond to load.
 
+## See it in action
+
+![AI Mission Control animated replay of recorded model loading and inference](demo.gif)
+
+**Recorded telemetry replay.** This time-compressed demonstration combines measured GPU/PCIe samples from a Qwen3.5-9B Q8_0 cached-model reload and selected observations from a separate inference run. The animation uses the dashboard's hardware renderer; it is not continuous screen footage. The observed PCIe receive peak was 16.42 GB/s, and the separate inference test reached 99% GPU utilisation at 67.6 tokens/s (run average). Device-wide measurements do not prove individual tensor transfers, exact weight/KV placement or a cold SSD read. Missing readings remain unavailable. Fan animation is utilisation-responsive; physical GPU fan percentage is a separate sensor reading.
+
+### Rendered dashboard views
+
+These are offline visualisations using the current dashboard hardware renderer, not screenshots of a running browser. The inference panel replays a recorded sample; the dense and MoE panels use illustrative data.
+
+**Recorded inference telemetry (selected sample)**
+
+![Dashboard replay showing GPU and system RAM utilisation during inference](dashboard-inference.png)
+
+**Illustrative model allocation — dense and mixture-of-experts**
+
+![Illustrative dense model dashboard](dashboard-dense.png)
+
+![Illustrative MoE model dashboard with GPU and system RAM split](dashboard-moe.png)
+
+The two model scenarios are explicitly illustrative. They are not measured placements from the Qwen test.
+
 ## Quick start
 
 Requirements: Windows 10/11, Python 3.10+ on PATH, a modern browser, and (for live GPU measurements) NVIDIA drivers with `nvidia-smi` available. No additional Python packages are required.
@@ -42,8 +64,8 @@ The observer runs locally and binds to loopback. It has no external asset depend
 
 This is a Windows/NVIDIA-first prototype, not a universal hardware monitor. Actual counters and supported fields depend on the driver, OS and runtime. Live device VRAM release/refill and inference were validated on a Qwen3.5-9B Q8_0 setup; exact tensor routes, cold SSD reads and physical AIO RPM were not established. The periodic GPU process re-enumeration improvement passed software tests but awaits normal-host live verification.
 
-The public preview contains source and documentation only; no personal device telemetry, model weights or private configuration files. The visual shapes are representative hardware, not an exact hardware inventory.
+The public repository contains source, documentation and a curated demonstration using anonymised selected telemetry readings. No raw host logs, personal identifiers, model weights or private configuration files are published. The visual shapes are representative hardware, not an exact hardware inventory.
 
 ## Project status
 
-Early public preview. Feedback and reproducible issues are welcome. No open-source licence has been selected yet.
+Early public preview. Feedback and reproducible issues are welcome. Licensed under the [MIT License](LICENSE).
